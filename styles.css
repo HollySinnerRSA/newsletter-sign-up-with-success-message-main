@@ -1,0 +1,210 @@
+@font-face {
+  font-family: 'RobotoLocal';
+  src: url('./assets/fonts/Roboto-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+@font-face {
+  font-family: 'RobotoLocal';
+  src: url('./assets/fonts/Roboto-Bold.ttf') format('truetype');
+  font-weight: 700;
+}
+:root{
+  --red: hsl(4,100%,67%);
+  --blue-800: hsl(234,29%,20%);
+  --blue-700: hsl(235,18%,26%);
+  --grey: hsl(0,0%,58%);
+  --white: hsl(0,0%,100%);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: RobotoLocal, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color:var(--blue-800);
+  background: var(--white);
+  -webkit-font-smoothing:antialiased;
+}
+.container{ 
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:24px}
+.card{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:24px;
+  max-width:900px;
+  width:100%;
+  align-items:stretch
+}
+.illustration{position:relative}
+.illustration-desktop{
+  display:none;
+  width:100%
+}
+.illustration-mobile{
+  width:100%;
+  display:block
+}
+.panel{
+  background:var(--white);
+  padding:24px;
+  border-radius:8px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08)
+}
+.signup h1{
+  margin:0 0 8px;
+  font-size:24px
+}
+.lead{
+  margin:0 0 12px;
+  color:var(--blue-700)
+}
+.points{
+  list-style:none;
+  padding:0;
+  margin:0 0 20px}
+
+.points li{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  margin:10px 0;
+  color:var(--blue-700)
+}
+.points img{
+  width:16px;
+  height:16px;
+  margin-top:4px
+}
+form{
+  display:flex;
+  flex-direction:column;
+  gap:12px
+}
+.label-row{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:12px;
+}
+.emailLbl{
+  margin:0;
+  white-space:nowrap;
+}
+.error{
+  display:inline-block;
+  width:100%;
+  text-align:right;
+  color:var(--red);
+  font-size:14px;
+  min-height:18px;
+  margin:0;
+}
+input[type="email"]{
+  padding:12px 14px;
+  border-radius:6px;
+  border:1px solid #e6e6e6;
+  font-size:16px
+}
+input[type="email"]:focus{
+  outline:none;
+  border-color:var(--blue-800);
+  box-shadow:0 0 0 3px rgba(52,92,194,0.1);
+}
+.btn{
+  background:var(--red);
+  color:var(--white);
+  border:none;
+  padding:12px 16px;
+  border-radius:6px;
+  font-weight:700;
+  cursor:pointer
+}
+.btn:disabled{
+  background:rgb(30, 0, 59);
+  opacity:0.8;
+  cursor:not-allowed;
+}
+.btn:hover,
+.btn:focus-visible{
+  background:#ff4f5a;
+  outline:none;
+}
+.btn:focus-visible{
+  box-shadow:0 0 0 3px rgba(255,79,90,0.25);
+}
+.btn.ghost{
+  background:transparent;
+  color:var(--blue-800);
+  border:1px solid rgba(0,0,0,0.06)
+}
+#success-area{
+  display:none;
+  position:fixed;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:rgba(255,255,255,0.92);
+  transform: translateX(200px) translateY(-300px);
+}
+#success-area.show{
+  display:flex;
+}
+.success{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  gap:16px;
+  width:max-content;
+  max-width:min(420px,calc(100% - 40px));
+  padding:32px 28px;
+  border-radius:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.12);
+  background:var(--white);
+  
+
+
+}
+.success-icon{width:48px}
+.success-text{color:var(--blue-700)}
+.attribution{
+  margin-top:18px;
+  font-size:12px;
+  text-align:center;
+  color:var(--grey)
+}
+.visually-hidden{
+  position:absolute!important;
+  height:1px;
+  width:1px;
+  overflow:hidden;
+  clip:rect(1px,1px,1px,1px);
+  white-space:nowrap}
+.card.success-visible{
+  grid-template-columns:1fr;
+}
+.card.success-visible .illustration{
+  display:none;
+}
+.card.success-visible .panel{
+  background:transparent;
+  box-shadow:none;
+}
+/* Desktop layout */
+@media(min-width:900px){
+  .card{
+    grid-template-columns:480px 1fr;
+    gap:40px}
+  .card.success-visible{
+    grid-template-columns:1fr;
+  }
+  .illustration-desktop{display:block}
+  .illustration-mobile{display:none}
+  .panel{padding:40px}
+  .signup h1{font-size:32px}
+}
+

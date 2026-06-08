@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <title>Newsletter sign-up form with success message</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      
+
+      <div class="panel">
+        <div class="signup" id="signup-area">
+          <h1>Stay updated!</h1>
+          <p class="lead">Join 60,000+ product managers receiving monthly updates on:</p>
+          <ul class="points">
+            <li><img src="./assets/images/icon-list.svg" alt=""> Product discovery and building what matters</li>
+            <li><img src="./assets/images/icon-list.svg" alt=""> Measuring to ensure updates are a success</li>
+            <li><img src="./assets/images/icon-list.svg" alt=""> And much more!</li>
+          </ul>
+
+          <form id="signup-form" novalidate>
+            <div class="label-row">
+              <label class="emailLbl" for="email">Email address</label>
+              <p class="error" id="error-msg" aria-live="polite"></p>
+            </div>
+            <input id="email" name="email" type="email" placeholder="email@company.com" aria-describedby="error-msg" required>
+            
+            <button class="btn" type="submit" id="submit-btn" disabled>Subscribe to monthly newsletter</button>
+          </form>
+        </div>
+
+        <div class="success" id="success-area" hidden>
+          <img class="success-icon" src="./assets/images/icon-success.svg" alt="success">
+          <h2>Thanks for subscribing!</h2>
+          <p class="success-text">A confirmation email has been sent to <span id="user-email">ash@loremcompany.com</span>. Please open it and click the button inside to confirm your subscription.</p>
+          <button id="dismiss" class="btn ghost">Dismiss message</button>
+        </div>
+      </div>
+      <div class="illustration">
+        <img class="illustration-mobile" src="./assets/images/illustration-sign-up-mobile.svg" alt="illustration mobile">
+        <img class="illustration-desktop" src="./assets/images/illustration-sign-up-desktop.svg" alt="illustration desktop">
+      </div>
+    </section>
+
+    <footer>
+      <div class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. Coded by <a href="#">Nkosinathi Paul Mavundla</a>.
+    </div>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
